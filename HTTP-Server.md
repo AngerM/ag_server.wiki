@@ -37,3 +37,18 @@ class MyHandler() : HttpHandler {
 }
 ```
 In this example we define that all the routes this handler provides start with `/hello`. We also provide one GET route of `/:name`. This is using the [Armeria annotated object style of building routes.](https://armeria.dev/docs/server-basics) So if you spun up a server with this handler and sent a GET request to `hostname:port/hello/user` you would get back the text `Hello user` as an http response.
+
+## Middleware
+Middleware in Armeria are known as decorators. We provide a method by which you can inject decorators into the Server.
+```
+class YourModule : AbstractModule() {
+    @ProvidesIntoSet
+    fun getDecorators(): List<HttpDecorator> {
+        return listOf(
+          decorator1(),
+          decorator2(),
+        )
+    }
+}
+```
+The list of decorators will be executed in the order you provide them in the list (which is why it's not just a set, as sets are unordered). You can read more about [Armeria decorators here](https://armeria.dev/docs/server-decorator).
