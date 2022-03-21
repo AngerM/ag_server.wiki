@@ -40,3 +40,17 @@ class YourModule : AbstractModule() {
     }
 }
 ```
+
+For interceptors that only apply to select services, you should do that at their injection time. For example:
+```
+class YourModule : AbstractModule() {
+    @Inject
+    @ProvidesIntoSet
+    fun getMyHandler(
+      myInterceptor: ServerInterceptor,
+      myInterceptor2: ServerInterceptor,
+    ): ServerServiceDefinition {
+        return ServerInterceptors.intercept(MyGrpcService().bindService(), listOf(myInterceptor, myInterceptor2))
+    }
+}
+```
